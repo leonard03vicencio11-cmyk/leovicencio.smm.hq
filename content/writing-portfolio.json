@@ -2,7 +2,7 @@
   "_readme": "Single source for the Content Writing & SEO archive on /works. Edit this file, then run: node scripts/build-writing-archive.js  (it rewrites the block between the WRITING-ARCHIVE markers in works.html). Only add a doc URL when that Google Doc is shared as 'anyone with the link: Viewer' - never link docs that anyone can edit. Source: master writing portfolio Google Doc (Dec 2026).",
   "masterArchive": {
     "url": "https://docs.google.com/document/d/13b9cpnUnzY_6B55hjiqcmlDDuX8LDaCVsE2BeOD2Yi4/edit?usp=sharing",
-    "public": false
+    "public": true
   },
   "writingClients": [
     {
