@@ -17,6 +17,12 @@
   }
 
   var projectSelect = document.getElementById('intake-project');
+  if (projectSelect) {
+    try {
+      var presetService = new URLSearchParams(window.location.search).get('service');
+      if (presetService === 'content-seo') projectSelect.value = 'Content Writing & SEO';
+    } catch (e) {}
+  }
   document.querySelectorAll('.pkg-cta').forEach(function (link) {
     link.addEventListener('click', function () {
       if (!projectSelect) return;
