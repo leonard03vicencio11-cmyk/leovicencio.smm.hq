@@ -1,0 +1,150 @@
+{
+  "_readme": "Single source for the Content Writing & SEO archive on /works. Edit this file, then run: node scripts/build-writing-archive.js  (it rewrites the block between the WRITING-ARCHIVE markers in works.html). Only add a doc URL when that Google Doc is shared as 'anyone with the link: Viewer' - never link docs that anyone can edit. Source: master writing portfolio Google Doc (Dec 2026).",
+  "masterArchive": {
+    "url": "https://docs.google.com/document/d/13b9cpnUnzY_6B55hjiqcmlDDuX8LDaCVsE2BeOD2Yi4/edit?usp=sharing",
+    "public": true
+  },
+  "writingClients": [
+    {
+      "id": "CLIENT_01",
+      "name": "Integrity Air Conditioning",
+      "industry": "HVAC & Home Services",
+      "types": ["website", "local", "service", "articles"],
+      "tags": ["Local SEO", "Service Pages", "Educational Blogs", "Commercial Search Content"],
+      "description": "Location-specific HVAC content addressing homeowner concerns, service inquiries, system replacement decisions, and maintenance-related search intent.",
+      "samples": [
+        {"title": "AC Not Cooling in Dallas, TX", "format": "Service page", "live": "https://www.integrityairconditioning.com/ac-service/ac-not-cooling-in-dallas-tx/"},
+        {"title": "Emergency HVAC – Mesquite, TX", "format": "Local service page", "live": "https://www.integrityairconditioning.com/emergency-hvac-service-in-mesquite-texas/"},
+        {"title": "How Much AC Replacement Costs in Dallas", "format": "Blog article", "live": "https://www.integrityairconditioning.com/blog/2026/february/ac_replacement_cost_dallas/"},
+        {"title": "Choosing the Right HVAC System for Your Dallas Home", "format": "Blog article", "live": "https://www.integrityairconditioning.com/choose-right-hvac-system-dallas-home/"},
+        {"title": "HVAC System Replacement – Dallas, TX", "format": "Service page", "live": "https://www.integrityairconditioning.com/hvac-system-replacement-in-dallas-tx/"}
+      ]
+    },
+    {
+      "id": "CLIENT_02",
+      "name": "Albin Law Group",
+      "industry": "Family Law & Legal Services",
+      "types": ["website", "legal", "local", "service", "articles"],
+      "tags": ["Legal Copywriting", "Local SEO", "Practice-Area Pages", "Legal Articles"],
+      "description": "Search-focused family law content addressing divorce, complex property interests, family legal matters, and location-specific legal services in Texas.",
+      "samples": [
+        {"title": "Plano Divorce Lawyer", "format": "Practice-area page", "live": "https://www.albinlawgroup.com/plano-divorce-lawyer-2/"},
+        {"title": "Frisco High-Asset Divorce Lawyer", "format": "Practice-area page", "live": "https://www.albinlawgroup.com/frisco-high-asset-divorce-lawyer/"},
+        {"title": "Collin County Family Lawyer", "format": "Practice-area page", "live": "https://www.albinlawgroup.com/collin-county-family-lawyer/"},
+        {"title": "What Makes a Great Divorce Lawyer in Plano, TX?", "format": "Blog article", "live": "https://www.albinlawgroup.com/what-makes-a-great-divorce-lawyer-in-plano-tx/"},
+        {"title": "Child Support Guidelines in Frisco, TX: What Parents Should Know", "format": "Blog article", "live": "https://www.albinlawgroup.com/child-support-guidelines-frisco-tx/"}
+      ]
+    },
+    {
+      "id": "CLIENT_03",
+      "name": "Your Injury Case",
+      "industry": "Personal Injury Law",
+      "types": ["website", "legal", "service", "articles"],
+      "tags": ["Legal Research Writing", "Practice-Area Content", "SEO Articles", "Educational Content"],
+      "description": "Specialized legal website content addressing complex personal injury matters, accident-related legal questions, and potential liability.",
+      "samples": [
+        {"title": "Construction Site Electrocution Injury Lawyer", "format": "Practice-area page", "live": "https://www.yourinjurycase.com/construction_site_electrocution_lawyer/"},
+        {"title": "Gas Explosion Injury Lawyer in Phoenix", "format": "Practice-area page", "live": "https://www.yourinjurycase.com/gas-explosion-injury-lawyer-in-phoenix/"},
+        {"title": "Power Line & Utility Electrocution Injury Attorney in Arizona", "format": "Practice-area page", "live": "https://www.yourinjurycase.com/arizona-power-line-utility-electrocution-injury-attorney/"},
+        {"title": "Warehouse & Industrial Explosion Injuries: Who Is Responsible Under Arizona Law?", "format": "Blog article", "live": "https://www.yourinjurycase.com/warehouse-industrial-explosion-injuries-in-arizona/"},
+        {"title": "How Much Is an Electrocution or Explosion Injury Case Worth in Arizona?", "format": "Blog article", "live": "https://www.yourinjurycase.com/how-much-is-an-electrocution-or-explosion-injury-case-worth-in-arizona/"}
+      ]
+    },
+    {
+      "id": "CLIENT_04",
+      "name": "Juvenile Detention Center",
+      "industry": "Legal Services",
+      "sensitive": true,
+      "types": ["website", "legal", "articles"],
+      "tags": ["Sensitive-Topic Writing", "Legal Research Content", "Educational Articles", "Practice-Area Content"],
+      "description": "Research-intensive legal content addressing institutional accountability, legal rights, and information for affected individuals and families.",
+      "samples": [
+        {"title": "Can a Juvenile Detention Center Cover Up Sexual Abuse?", "format": "Educational article", "live": "https://juveniledetentionlawyers.com/juvenile-detention-sexual-abuse-cover-ups/"},
+        {"title": "How Much Is a Juvenile Detention Sexual Abuse Lawsuit Worth?", "format": "Educational article", "live": "https://juveniledetentionlawyers.com/juvenile-detention-sexual-abuse-lawsuit-worth/"},
+        {"title": "Statute of Limitations for Juvenile Detention Sexual Abuse Lawsuits", "format": "Educational article", "live": "https://juveniledetentionlawyers.com/statute-of-limitations-juvenile-detention-abuse/"},
+        {"title": "What Parents Should Do After Juvenile Detention Abuse", "format": "Educational article", "live": "https://juveniledetentionlawyers.com/what-parents-should-do-juvenile-detention-abuse/"},
+        {"title": "PREA Explained: How Federal Law Protects Youth in Detention", "format": "Educational article", "live": "https://juveniledetentionlawyers.com/prea-for-juvenile-detention-sexual-abuse-cases/"}
+      ]
+    },
+    {
+      "id": "CLIENT_05",
+      "name": "Golden Rentals",
+      "industry": "Equipment, Event & Party Rentals",
+      "types": ["website", "local", "service", "articles"],
+      "tags": ["Commercial Copywriting", "Local SEO", "Informational Content", "Product Education"],
+      "description": "Content supporting commercial rental inquiries, event planning, equipment selection, and customer purchasing decisions.",
+      "samples": [
+        {"title": "Party Rentals in Dillsburg, PA", "format": "Local service page", "live": "https://www.goldenrentals.com/party-rentals-in-dillsburg-pa/"},
+        {"title": "Outdoor Wedding Rentals Checklist", "format": "Blog article", "live": "https://www.goldenrentals.com/outdoor-wedding-rentals-checklist-everything-you-need/"},
+        {"title": "Construction Equipment Rental: Should You Rent or Buy?", "format": "Blog article", "live": "https://www.goldenrentals.com/construction-equipment-rental-rent-or-buy/"},
+        {"title": "Summer Storm Season: How to Choose the Right Generator Rental Size", "format": "Blog article", "live": "https://www.goldenrentals.com/generator-rental-size-guide-storm-season/"},
+        {"title": "Propane Tank Refills: Everything You Need to Know", "format": "Service article", "live": "https://www.goldenrentals.com/propane-tank-refills-everything-you-need-to-know/"}
+      ]
+    },
+    {
+      "id": "CLIENT_06",
+      "name": "Winghart Law",
+      "industry": "Business Law & Commercial Litigation",
+      "types": ["website", "legal", "service", "articles"],
+      "tags": ["B2B Legal Writing", "Practice-Area Pages", "Commercial Website Content", "Educational Articles"],
+      "description": "Professional legal content addressing business litigation, contractual disputes, commercial legal services, and business ownership concerns.",
+      "samples": [
+        {"title": "Business Litigation Attorney in Redwood City, California", "format": "Practice-area page", "live": "https://winghartlaw.com/business-litigation-attorney-in-redwood-city-california"},
+        {"title": "Commercial Litigation Lawyer Serving Silicon Valley", "format": "Practice-area page", "live": "https://winghartlaw.com/commercial-litigation-lawyer-in-silicon-valley/", "doc": "https://docs.google.com/document/d/185PPp350kOKnuIDsl1QHk8b_4b0Yz2osvn56bz5Psx4/view"},
+        {"title": "Breach of Contract Attorney in San Mateo County", "format": "Practice-area page", "live": "https://winghartlaw.com/breach-of-contract-attorney-in-san-mateo-county/", "doc": "https://docs.google.com/document/d/1Hf3YS_DfMX5A8284jdkzPFhh6UfV2lldgDiFrWypy5E/view"},
+        {"title": "Partnership / Shareholder Disputes", "format": "Practice-area page", "live": "https://winghartlaw.com/business-litigation/partnership-shareholder-disputes/"},
+        {"title": "Breach of Contract in California: Deadlines, Damages, and What to Do First", "format": "Blog article", "live": "https://winghartlaw.com/breach-of-contract-california/"}
+      ]
+    }
+  ],
+  "backlinkClients": [
+    {
+      "id": "SEARCH_01",
+      "name": "Mr. Water Heater Guy",
+      "industry": "Plumbing & Water Heater Services",
+      "focus": "Local service keywords and water heater repair and installation content.",
+      "placements": [
+        {"keyword": "emergency water heater installation Grove City", "platform": "Medium", "target": "https://www.mrwaterheaterguy.com/water-heater-installation/", "url": "https://medium.com/@ellaheiley24674/same-day-replacement-when-the-tank-cant-be-saved-dba05c3c47a5"},
+        {"keyword": "hot water heater installation Grove City", "platform": "Tumblr", "target": "https://www.mrwaterheaterguy.com/water-heater-installation/", "url": "https://www.tumblr.com/infinitelyarcticeon/823102269725835264/setting-up-a-new-tank-in-grove-city"},
+        {"keyword": "same day water heater repair", "platform": "Medium", "target": "https://www.mrwaterheaterguy.com/water-heater-repair/", "url": "https://medium.com/@mrwaterheaterguyinc/same-day-water-heater-service-get-your-hot-water-back-quickly-ef2fc3f23fd2"},
+        {"keyword": "gas water heater repair Grove City", "platform": "Google Sites", "target": "https://www.mrwaterheaterguy.com/water-heater-repair/", "url": "https://sites.google.com/view/homeowners-looking-for-gas-wat/home"}
+      ]
+    },
+    {
+      "id": "SEARCH_02",
+      "name": "Law Offices",
+      "industry": "Legal Services",
+      "focus": "Keyword-targeted legal content and off-page content placements.",
+      "placements": [
+        {"keyword": "animal attack injury lawyer", "platform": "Medium", "target": "https://law-offices.com/practice-area/animal-attacks/", "url": "https://medium.com/@lawoffices817/bitten-by-an-animal-talk-to-a-lawyer-now-11db0d9a8591"},
+        {"keyword": "custody lawyer near me", "platform": "Notion", "target": "https://law-offices.com/practice-area/child-custody/", "url": "https://worried-judo-4b0.notion.site/Who-Protects-Your-Rights-in-Custody-Cases-3a6de24df10380c3b918d9599e85747d"},
+        {"keyword": "daycare negligence attorney", "platform": "Substack", "target": "https://law-offices.com/practice-area/daycare-negligence/", "url": "https://lawoffices2.substack.com/p/need-a-daycare-negligence-attorney"},
+        {"keyword": "bicycle accident attorney near me", "platform": "Tumblr", "target": "https://law-offices.com/practice-area/bicycle-accidents/", "url": "https://www.tumblr.com/lawoffice1/822901770118479872/why-do-drivers-blame-cyclists-after-a-crash"}
+      ]
+    },
+    {
+      "id": "SEARCH_03",
+      "name": "Millbrae Lock",
+      "industry": "Locksmith & Security Services",
+      "focus": "Location-targeted service keywords and local business content.",
+      "placements": [
+        {"keyword": "safe lock service San Mateo", "platform": "Medium", "target": "https://www.millbraelock.com/", "url": "https://medium.com/@millbraelock64/finding-reliable-safe-lock-service-in-san-mateo-119e06f5588c"},
+        {"keyword": "locksmith Millbrae", "platform": "Notion", "target": "https://www.millbraelock.com/services/", "url": "https://sheer-route-bf7.notion.site/Your-Guide-to-a-Reliable-Locksmith-in-Millbrae-39f8171153d0806fa9fadebd9aac7df0"},
+        {"keyword": "safe lock service South San Francisco", "platform": "Google Sites", "target": "https://www.millbraelock.com/", "url": "https://sites.google.com/view/httpswwwmillbraelockcom/home"}
+      ]
+    },
+    {
+      "id": "SEARCH_04",
+      "name": "Golden Rentals",
+      "industry": "Equipment & Event Rentals",
+      "focus": "Local rental keywords, commercial service content, and off-page publishing.",
+      "placements": [
+        {"keyword": "equipment rental Carlisle PA", "platform": "HubSpot", "target": "https://www.goldenrentals.com/", "url": "https://246774939.hs-sites-na2.com/blog/equipment-rental-carlisle-pa-local-solutions-for-every-project"},
+        {"keyword": "contractor equipment rental", "platform": "Substack", "target": "https://www.goldenrentals.com/construction-concrete-equipment/", "url": "https://goldenrentals.substack.com/p/why-contractor-equipment-rental-beats"},
+        {"keyword": "tool rental Harrisburg PA", "platform": "Medium", "target": "https://www.goldenrentals.com/tool-rental/", "url": "https://medium.com/@goldenrental36/tool-rental-in-harrisburg-pa-professional-equipment-without-the-price-tag-23777d0a9d08"},
+        {"keyword": "U-Haul dealer Harrisburg", "platform": "Stck.me", "target": "https://www.goldenrentals.com/golden-rental-u-haul/", "url": "https://goldenrental.stck.me/post/2047696/U-Haul-Dealer-Harrisburg-Your-Trusted-Partner-for-Moving-and-Hauling"},
+        {"keyword": "forklift propane refill", "platform": "Google Sites", "target": "https://www.goldenrentals.com/propane-fill-station/", "url": "https://sites.google.com/view/a-propane-powered-forklift/home"}
+      ]
+    }
+  ]
+}
