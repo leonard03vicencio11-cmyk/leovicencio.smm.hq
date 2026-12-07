@@ -319,7 +319,7 @@
 (function () {
   var divisions = [
     { key: 'all', num: '00', label: 'All Work', tag: 'Everything',
-      title: 'All <span>work</span>', desc: 'Every project in one place: social media, websites, AI creative, and CRM & automation. Pick a service above to focus on one discipline.' },
+      title: 'All <span>work</span>', desc: 'Every project in one place: social media, websites, AI creative, CRM & automation, and content writing, SEO, and backlink work. Pick a service above to focus on one discipline.' },
     { key: 'social', num: '01', label: 'Social Media Marketing', tag: 'Visibility & Engagement',
       title: 'Social media that <span>does a job for the business.</span>', desc: 'Strategy, content, Reels, community management, social SEO, and reporting for US and international businesses.',
       url: '/services/social-media-marketing' },
@@ -331,14 +331,18 @@
       url: '/services/ai-creative-video' },
     { key: 'crm', num: '04', label: 'CRM & Automation', tag: 'Systems',
       title: 'The systems <span>behind your growth.</span>', desc: 'GoHighLevel pipelines and booking workflows, n8n lead enrichment, AI agents, and business automation.',
-      url: '/services/crm-automation' }
+      url: '/services/crm-automation' },
+    { key: 'seo', num: '05', label: 'Content Writing & SEO', tag: 'Search Visibility',
+      title: 'Writing that builds <span>search visibility.</span>', desc: 'Search-focused website content, service and practice-area pages, educational articles, and off-page SEO content for US legal, HVAC, home-service, and rental businesses.',
+      inquire: '/?service=content-seo#intake', inquireLabel: 'INQUIRE ABOUT CONTENT &amp; SEO',
+      extra: { href: '#writing-archive', label: 'EXPLORE WRITING PORTFOLIO &darr;' } }
   ];
 
   var rules = [
     { key: 'social', match: /FEATURED CASE STUDIES|DIGITAL LAYOUT|SAMPLE CAPTIONS|ANALYTICS/i },
     { key: 'ai', match: /SHORT FORM VIDEOS/i }
   ];
-  var byId = { 'social-media-work': 'social', 'website-creation': 'web', 'ai-commercials-reels': 'ai', 'automation-systems': 'crm' };
+  var byId = { 'social-media-work': 'social', 'website-creation': 'web', 'ai-commercials-reels': 'ai', 'automation-systems': 'crm', 'content-search-archive': 'seo' };
 
   function init() {
     var first = document.querySelector('h1#works');
@@ -387,11 +391,17 @@
         '<p class="lvtabs-desc">' + d.desc + '</p>' +
         '<div class="lvtabs-actions">' +
           (d.url ? '<a class="lvtabs-btn" href="' + d.url + '">&gt;_ VIEW SERVICE PAGE</a>' : '') +
-          '<a class="lvtabs-btn lvtabs-btn--ghost" href="/#intake">INQUIRE' + (d.key === 'all' ? '' : ' ABOUT ' + d.label.toUpperCase()) + ' &rarr;</a>' +
+          (d.extra ? '<a class="lvtabs-btn" href="' + d.extra.href + '" data-lvtabs-jump>' + d.extra.label + '</a>' : '') +
+          '<a class="lvtabs-btn lvtabs-btn--ghost" href="' + (d.inquire || '/#intake') + '">' + (d.inquireLabel || ('INQUIRE' + (d.key === 'all' ? '' : ' ABOUT ' + d.label.toUpperCase().replace('&', '&amp;')))) + ' &rarr;</a>' +
         '</div>';
       blocks.forEach(function (el) {
         var k = el.getAttribute('data-lv-division');
         el.style.display = (d.key === 'all' || k === d.key) ? '' : 'none';
+      });
+      var jump = panel.querySelector('[data-lvtabs-jump]');
+      if (jump) jump.addEventListener('click', function (ev) {
+        var target = document.querySelector(jump.getAttribute('href'));
+        if (target) { ev.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       });
       try { history.replaceState(null, '', d.key === 'all' ? location.pathname : '#' + d.key); } catch (e) {}
       window.dispatchEvent(new Event('resize'));
@@ -411,4 +421,74 @@
   } else {
     setTimeout(init, 0);
   }
+})();
+
+/* Works page: Content Writing & SEO archive filters (archive HTML is static in works.html) */
+(function () {
+  function init() {
+    var root = document.getElementById('content-search-archive');
+    if (!root || root.getAttribute('data-lvwr-ready')) return;
+    root.setAttribute('data-lvwr-ready', '1');
+    var bar = root.querySelector('[data-lvwr-filters]');
+    if (!bar) return;
+    bar.hidden = false;
+    var views = bar.querySelectorAll('[data-lvwr-view]');
+    var chips = bar.querySelectorAll('[data-lvwr-type]');
+    var cards = root.querySelectorAll('.lvwr-card');
+    var writingBlock = root.querySelector('[data-lvwr-block="writing"]');
+    var offBlock = root.querySelector('[data-lvwr-block="offpage"]');
+    var count = bar.querySelector('.lvwr-count');
+    var empty = root.querySelector('.lvwr-empty');
+    var state = { view: 'all', type: '' };
+
+    function apply() {
+      var shown = 0;
+      cards.forEach(function (c) {
+        var group = c.getAttribute('data-lvwr-group');
+        var types = (c.getAttribute('data-lvwr-types') || '').split(' ');
+        var ok = state.view === 'all' || state.view === group;
+        if (ok && state.type) ok = types.indexOf(state.type) !== -1;
+        // Golden Rentals appears once in the All view (its writing card links to its off-page work)
+        if (ok && state.view === 'all' && !state.type && c.getAttribute('data-lvwr-dup')) ok = false;
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      writingBlock.hidden = !writingBlock.querySelector('.lvwr-card:not([hidden])');
+      offBlock.hidden = !offBlock.querySelector('.lvwr-card:not([hidden])');
+      empty.hidden = shown > 0;
+      count.textContent = shown + (shown === 1 ? ' client shown' : ' clients shown');
+      views.forEach(function (b) {
+        var on = b.getAttribute('data-lvwr-view') === state.view;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      chips.forEach(function (b) {
+        var on = b.getAttribute('data-lvwr-type') === state.type;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    views.forEach(function (b) {
+      b.addEventListener('click', function () { state.view = b.getAttribute('data-lvwr-view'); state.type = ''; apply(); });
+    });
+    chips.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-lvwr-type');
+        state.type = state.type === t ? '' : t;
+        if (t === 'backlinks' && state.type) state.view = 'offpage';
+        else if (state.type && state.view === 'offpage') state.view = 'all';
+        apply();
+      });
+    });
+    root.querySelectorAll('[data-lvwr-jump]').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        state.view = a.getAttribute('data-lvwr-jump'); state.type = ''; apply();
+        bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
